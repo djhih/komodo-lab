@@ -22,6 +22,8 @@ Grafana / Prometheus / node-exporter 換成新的設定
 | Stack `monitoring` | 「從哪個 repo 的哪個目錄部署哪份 compose」 | Komodo 裡的設定 |
 | Grafana | dashboard 和 datasource 用 provisioning 檔從 Git 載入 | 由 Komodo 部署 |
 
+> 只改 `monitoring/` 以外的檔案（例如這份 README）不會觸發部署：12-08 實測改 dashboard 有部署、只改 README 沒有。
+>
 > 為什麼不用 webhook：VM 在內網，GitHub 打不進來，所以改用排程每分鐘檢查。對外的正式環境通常用 GitHub webhook → Komodo，push 後幾秒就部署。
 
 ## 二、連進去

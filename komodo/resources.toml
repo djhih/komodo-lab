@@ -1,0 +1,31 @@
+# 這是從 Komodo 匯出的設定（Settings → Export / API ExportAllResourcesToToml），
+# 只留下這個 lab 自己建的資源。Komodo 的 Resource Sync 可以讀這種檔案，
+# 讓「Komodo 裡有哪些 Stack、Procedure」也由 Git 管理（目前還沒接上，留給你練習）。
+# 密碼不在這裡：[[GRAFANA_ADMIN_PASSWORD]] 是 Komodo 的 secret 變數，部署時才會替換。
+
+[[stack]]
+name = "monitoring"
+[stack.config]
+server = "Local"
+repo = "djhih/komodo-lab"
+run_directory = "monitoring"
+file_paths = ["compose.yaml"]
+environment = """
+GRAFANA_ADMIN_PASSWORD=[[GRAFANA_ADMIN_PASSWORD]]
+"""
+
+##
+
+[[procedure]]
+name = "auto-deploy-monitoring"
+description = "每分鐘檢查 Git，有新 commit 才重新部署 monitoring"
+config.schedule_timezone = "Asia/Taipei"
+config.schedule_format = "Cron"
+config.schedule = "0 * * * * *"
+
+[[procedure.config.stage]]
+name = "Git 有變更才部署"
+enabled = true
+executions = [
+  { execution.type = "DeployStackIfChanged", execution.params.stack = "monitoring", enabled = true }
+]
